@@ -13,6 +13,8 @@ export interface ICallOptions {
   telnyxSessionId?: string;
   telnyxLegId?: string;
   clientState?: string;
+  /** call_control_id of an existing call to link this call to (sent as link_to on the invite). */
+  linkTo?: string;
   iceServers?: RTCIceServer[];
   useStereo?: boolean;
   customHeaders?: CustomHeader[];
@@ -29,6 +31,7 @@ const callOptionsAtom = atom({
   callerName: '',
   callerNumber: '',
   clientState: undefined,
+  linkTo: undefined,
   customHeaders: [],
   telnyxCallControlId: undefined,
   telnyxLegId: undefined,
