@@ -80,7 +80,11 @@ const Dialer = () => {
       description: `Calling: ${callOptions.destinationNumber}`,
     });
 
-    client.newCall(callOptions);
+    client.newCall({
+      ...callOptions,
+      // An empty Link To field must not become link_to: "" on the invite.
+      linkTo: callOptions.linkTo?.trim() || undefined,
+    });
   };
 
   const isDialButtonDisabled = useMemo(() => {

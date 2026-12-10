@@ -34,6 +34,7 @@ const CallOptions = () => {
       destinationNumber: '',
       callerNumber: '',
       clientState: '',
+      linkTo: '',
       customHeaders: [],
       preferred_codecs: [],
       debugOutput: 'socket',
@@ -145,6 +146,32 @@ const CallOptions = () => {
                     />
                   </FormControl>
 
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="linkTo"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Link To (call_control_id)</FormLabel>
+                  <FormControl>
+                    <Input
+                      data-testid="input-link-to"
+                      type="text"
+                      placeholder="v3:..."
+                      {...field}
+                      value={field.value ?? ''}
+                    />
+                  </FormControl>
+                  <FormDescription>
+                    call_control_id of a call already in progress. Sent as{' '}
+                    <code>link_to</code> on the invite so Telnyx can place this
+                    call on the same media instance. Leave empty to send
+                    nothing.
+                  </FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
