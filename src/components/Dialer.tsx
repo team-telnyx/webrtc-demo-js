@@ -80,7 +80,13 @@ const Dialer = () => {
       description: `Calling: ${callOptions.destinationNumber}`,
     });
 
-    client.newCall(callOptions);
+    // An empty Link To field must not become link_to: "" on the invite.
+    // `linkTo` is typed on the SDK side from 2.29 (webrtc#848).
+    const options = {
+      ...callOptions,
+      linkTo: callOptions.linkTo?.trim() || undefined,
+    };
+    client.newCall(options);
   };
 
   const isDialButtonDisabled = useMemo(() => {
