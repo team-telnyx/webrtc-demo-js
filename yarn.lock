@@ -556,12 +556,20 @@
     "@nodelib/fs.scandir" "2.1.5"
     fastq "^1.6.0"
 
-"@peermetrics/webrtc-stats@^5.6.0", "@peermetrics/webrtc-stats@^5.7.1":
+"@peermetrics/webrtc-stats@^5.6.0":
   version "5.7.1"
   resolved "https://registry.yarnpkg.com/@peermetrics/webrtc-stats/-/webrtc-stats-5.7.1.tgz#9de6dc9aedb8c21f399a60a501a816d76abdcafc"
   integrity sha512-yRnGuCBcs4r6JWUt1MgF/FE4+DJonyncuPcij+BYkQt3IO7EcIgHN27pvR989GInPvlT8poNOq70tan1rcaAgw==
   dependencies:
     uuid "8.3.2"
+
+"@peermetrics/webrtc-stats@^5.9.0":
+  version "5.9.0"
+  resolved "https://registry.yarnpkg.com/@peermetrics/webrtc-stats/-/webrtc-stats-5.9.0.tgz#cb6a2f32e2bc4d5abe0977f3635ecd83ed09e7ad"
+  integrity sha512-eQYGGdj+H4MUEuwbccy9bxRV3uAqPM5+Say9PSx/alrtv5ccmKCqGfLbqXrRJ/qThZvjZNBna5K/YnCWoaTQBw==
+  dependencies:
+    events "^3.3.0"
+    uuid "^8.3.2"
 
 "@pkgjs/parseargs@^0.11.0":
   version "0.11.0"
@@ -1192,12 +1200,12 @@
     babel-runtime "^6.26.0"
     sip.js "0.21.2"
 
-"@telnyx/webrtc@2.28.2":
-  version "2.28.2"
-  resolved "https://registry.yarnpkg.com/@telnyx/webrtc/-/webrtc-2.28.2.tgz#7d37a87de0dd21f65190d6fa805d63349404c13d"
-  integrity sha512-m9aBO0RiNCG61oUmsSZefbxypFxuemku6TKkCVQYpCsxeCpH4idTjnIA/xVZZHqA5WQOesS3k2NYeUPsIdYNcA==
+"@telnyx/webrtc@2.28.4-beta.0":
+  version "2.28.4-beta.0"
+  resolved "https://registry.yarnpkg.com/@telnyx/webrtc/-/webrtc-2.28.4-beta.0.tgz#ae8615cf2020ff5b02b0c56fe119c01bf651d27a"
+  integrity sha512-AbusgdgAY3q9lJz/CeB67qqjj/c2lwJPIv5gb4U/XzkG08MkcMKQjqDMf/e8rd8ynFuEVYf3FoeRqSecetkjFA==
   dependencies:
-    "@peermetrics/webrtc-stats" "^5.7.1"
+    "@peermetrics/webrtc-stats" "^5.9.0"
     loglevel "^1.6.8"
     uuid "^7.0.3"
 
@@ -2148,6 +2156,11 @@ eventemitter3@^5.0.1:
   version "5.0.1"
   resolved "https://registry.yarnpkg.com/eventemitter3/-/eventemitter3-5.0.1.tgz#53f5ffd0a492ac800721bb42c66b841de96423c4"
   integrity sha512-GWkBvjiSZK87ELrYOSESUYeVIc9mvLLf/nXalMOS5dYrgZq9o5OVkbZAVM06CVxYsCwH9BDZFPlQTlPA1j4ahA==
+
+events@^3.3.0:
+  version "3.3.0"
+  resolved "https://registry.yarnpkg.com/events/-/events-3.3.0.tgz#31a95ad0a924e2d2c419a813aeb2c4e878ea7400"
+  integrity sha512-mQw+2fkQbALzQ7V0MY0IqdnXNOeTtP4r0lN9z7AAawCXgqea7bDii20AYrIBrFd/Hx0M2Ocz6S111CaFkUcb0Q==
 
 expect-type@^1.1.0:
   version "1.4.0"
@@ -3390,7 +3403,7 @@ util-deprecate@^1.0.2:
   resolved "https://registry.yarnpkg.com/util-deprecate/-/util-deprecate-1.0.2.tgz#450d4dc9fa70de732762fbd2d4a28981419a0ccf"
   integrity sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==
 
-uuid@8.3.2:
+uuid@8.3.2, uuid@^8.3.2:
   version "8.3.2"
   resolved "https://registry.yarnpkg.com/uuid/-/uuid-8.3.2.tgz#80d5b5ced271bb9af6c445f21a1a04c606cefbe2"
   integrity sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg==
