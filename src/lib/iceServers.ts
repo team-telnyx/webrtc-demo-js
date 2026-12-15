@@ -1,5 +1,6 @@
 import { IS_DEV_ENV } from './vite';
 import { IClientOptionsDemo, IceServersMode, TurnServer } from './types';
+import { STAGING_REGION } from './regions';
 
 // Mirrors @telnyx/webrtc defaults from
 // packages/js/src/Modules/Verto/util/constants/index.ts.
@@ -70,6 +71,15 @@ export const regionalTurnUrl = (url: string, region: string): string =>
 export const getPinnedRegion = (region?: string | null): string | undefined =>
   region && region !== 'auto' ? region : undefined;
 
+// Regions that are a signaling edge only, with no TURN name of their own:
+// their clients keep the flat TURN names (mirrors @telnyx/webrtc #856).
+const REGIONS_WITHOUT_TURN: ReadonlySet<string> = new Set([STAGING_REGION]);
+
+export const isRegionWithoutTurn = (region?: string | null): boolean => {
+  const pinnedRegion = getPinnedRegion(region);
+  return pinnedRegion !== undefined && REGIONS_WITHOUT_TURN.has(pinnedRegion);
+};
+
 // The defaults the SDK uses for this environment and region. With a region
 // pinned, the plain TURN entries point at that region's TURN host.
 export const getDefaultIceServers = (
@@ -79,7 +89,7 @@ export const getDefaultIceServers = (
   const defaults = isDev ? DEFAULT_DEV_ICE_SERVERS : DEFAULT_PROD_ICE_SERVERS;
   const pinnedRegion = getPinnedRegion(region);
 
-  if (!pinnedRegion) {
+  if (!pinnedRegion || REGIONS_WITHOUT_TURN.has(pinnedRegion)) {
     return defaults;
   }
 
@@ -156,8 +166,13 @@ export const configureIceServers = (
   const customIceServers = getCustomIceServers(stunServers, turnServers);
 
   if (customIceServers.length === 0) {
-    // Let the SDK apply its environment-specific defaults internally.
-    return undefined;
+    // Let the SDK apply its environment-specific defaults internally. A region
+    // without a TURN name gets the flat defaults spelled out, so an SDK that
+    // predates Region.STAGING does not point TURN at a name that does not
+    // resolve.
+    return isRegionWithoutTurn(region)
+      ? getDefaultIceServers(region)
+      : undefined;
   }
 
   if (mode === 'replace') {

@@ -6,13 +6,18 @@ import {
   configureIceServers,
   getDefaultIceServers,
   getDisplayedIceServers,
+  isRegionWithoutTurn,
   regionalTurnUrl,
 } from './iceServers';
+import { STAGING_REGION } from './regions';
 
 // Pin the environment so the helpers that default to it use the prod list.
 vi.mock('./vite', () => ({ IS_DEV_ENV: false }));
 
-const regions = Object.values(Region);
+// Staging has no TURN name of its own and is covered separately below.
+const regions = Object.values(Region).filter(
+  (region) => (region as string) !== STAGING_REGION,
+);
 
 const urlsOf = (servers: RTCIceServer[] | undefined) =>
   (servers ?? []).map((server) => server.urls);
@@ -186,5 +191,37 @@ describe('getDisplayedIceServers', () => {
         getDisplayedIceServers([customStun], customTurn, mode, 'us-east'),
       ).toEqual(configureIceServers([customStun], customTurn, mode, 'us-east'));
     }
+  });
+});
+
+describe('staging region', () => {
+  it('is the only region without a TURN name', () => {
+    expect(isRegionWithoutTurn(STAGING_REGION)).toBe(true);
+    expect(isRegionWithoutTurn('eu')).toBe(false);
+    expect(isRegionWithoutTurn('auto')).toBe(false);
+    expect(isRegionWithoutTurn(undefined)).toBe(false);
+  });
+
+  it('keeps the flat default ICE servers in both environments', () => {
+    expect(getDefaultIceServers(STAGING_REGION, false)).toBe(
+      DEFAULT_PROD_ICE_SERVERS,
+    );
+    expect(getDefaultIceServers(STAGING_REGION, true)).toBe(
+      DEFAULT_DEV_ICE_SERVERS,
+    );
+    expect(
+      getDisplayedIceServers(undefined, undefined, 'merge', STAGING_REGION),
+    ).toBe(DEFAULT_PROD_ICE_SERVERS);
+  });
+
+  it('spells the flat defaults out for the client when no custom servers are set', () => {
+    // Other regions leave the choice to the SDK; staging must not, or an SDK
+    // without Region.STAGING would rewrite TURN to staging.turn.telnyx.com.
+    expect(
+      configureIceServers(undefined, undefined, 'merge', 'eu'),
+    ).toBeUndefined();
+    expect(
+      configureIceServers(undefined, undefined, 'merge', STAGING_REGION),
+    ).toBe(DEFAULT_PROD_ICE_SERVERS);
   });
 });
