@@ -16,14 +16,32 @@ export type RegionOption = {
  */
 export const AUTO_REGION = 'auto';
 
+/**
+ * The staging signaling edge (`staging.rtc.telnyx.com`), for testing against
+ * Telnyx's staging environment. `Region.STAGING` in the SDK; listed here by
+ * value so the demo offers it before the SDK release that exports it. Its
+ * logins are restricted to allowlisted accounts.
+ */
+export const STAGING_REGION = 'staging';
+
 const DEPRECATED_REGIONS = new Set<string>([Region.SOUTH_ASIA]);
+
+const sdkRegions: ReadonlyArray<string> = Object.values(Region);
+
+const regionLabel = (value: string): string =>
+  value === STAGING_REGION
+    ? 'STAGING (staging environment)'
+    : value.toUpperCase();
 
 export const REGION_OPTIONS: ReadonlyArray<RegionOption> = [
   { value: AUTO_REGION, label: 'AUTO' },
-  ...Object.values(Region)
+  ...sdkRegions
     .filter((value) => !DEPRECATED_REGIONS.has(value))
-    .map((value) => ({ value, label: value.toUpperCase() })),
-  ...Object.values(Region)
+    .map((value) => ({ value, label: regionLabel(value) })),
+  ...(sdkRegions.includes(STAGING_REGION)
+    ? []
+    : [{ value: STAGING_REGION, label: regionLabel(STAGING_REGION) }]),
+  ...sdkRegions
     .filter((value) => DEPRECATED_REGIONS.has(value))
     .map((value) => ({
       value,
