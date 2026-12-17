@@ -70,6 +70,7 @@ The **SIP.js 0.15 re-INVITE** tab runs plain [SIP.js 0.15.10](https://www.npmjs.
 - Re-INVITEs sent by Telnyx (for example when Call Control moves the call between conferences) are answered automatically.
 - The SIP trace labels every re-INVITE with its 200 OK and ACK, and summarises each SDP: profile, direction, DTLS, ICE and BUNDLE. Rows turn red when an SDP is one the browser cannot apply or a message carries a `Reason` header.
 - If SIP.js 0.15 cannot apply the SDP in a 200 OK to its own re-INVITE, it ACKs and immediately sends `BYE` with `Reason: SIP;cause=488;text="Not Acceptable Here"`. If it cannot apply an offer in a re-INVITE from Telnyx, it answers `488`.
+- **Hold, simulate plain RTP/AVP answer** puts the call on hold and rewrites the 200 OK answer in the browser, just before SIP.js applies it, into a plain SIP answer: `RTP/AVP`, no DTLS, no ICE, no BUNDLE. This reproduces the browser rejecting the answer and SIP.js 0.15 sending `BYE` with cause 488 right after the ACK. The SIP trace still shows the original 200 OK; the events panel shows the rewrite and the browser error.
 - **Download JSON** exports the trace and events.
 
 In development mode the domain defaults to `sipdev.telnyx.com`. Set the domain to `sip.telnyx.com` and the WebSocket server to `wss://sip.telnyx.com:7443` for production credentials.
