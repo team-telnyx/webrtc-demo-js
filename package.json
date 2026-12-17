@@ -39,6 +39,7 @@
     "react-audio-visualize": "^1.2.0",
     "react-dom": "^18.3.1",
     "react-hook-form": "^7.53.2",
+    "sip.js-legacy": "npm:sip.js@0.15.10",
     "sonner": "^1.7.0",
     "tailwind-merge": "^2.5.4",
     "tailwindcss-animate": "^1.0.7",
