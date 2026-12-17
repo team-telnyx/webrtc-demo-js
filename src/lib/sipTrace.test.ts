@@ -3,7 +3,6 @@ import {
   extractTracedMessage,
   parseSipMessage,
   summarizeSdp,
-  toPlainRtpAvp,
   type ReinviteIndex,
 } from './sipTrace';
 
@@ -184,18 +183,5 @@ describe('extractTracedMessage', () => {
       ),
     ).toBeNull();
     expect(extractTracedMessage({})).toBeNull();
-  });
-});
-
-describe('toPlainRtpAvp', () => {
-  it('turns a WebRTC description into a plain RTP/AVP one', () => {
-    const plain = summarizeSdp(toPlainRtpAvp(webrtcSdp));
-    expect(plain.proto).toBe('RTP/AVP');
-    expect(plain.fingerprint).toBe(false);
-    expect(plain.iceUfrag).toBe(false);
-    expect(plain.candidates).toBe(0);
-    expect(plain.bundle).toBe(false);
-    expect(plain.codecs).toEqual(summarizeSdp(webrtcSdp).codecs);
-    expect(plain.webrtcCompatible).toBe(false);
   });
 });

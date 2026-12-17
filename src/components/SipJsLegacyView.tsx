@@ -12,7 +12,6 @@ import {
   parseSipMessage,
   type ReinviteIndex,
   type SipTraceEntry,
-  toPlainRtpAvp,
 } from '@/lib/sipTrace';
 import {
   Card,
@@ -148,9 +147,6 @@ const SipJsLegacyView = () => {
     optionsRef.current = options;
   }, [options]);
   const eventIdRef = useRef(1);
-  // One-shot: the next remote answer SIP.js applies is rewritten to plain
-  // RTP/AVP, as if Telnyx had answered the re-INVITE without DTLS/ICE.
-  const simulatePlainAnswerRef = useRef(false);
 
   const addEvent = useCallback((level: string, text: string) => {
     setEvents((prev) => [
@@ -193,7 +189,7 @@ const SipJsLegacyView = () => {
       session.on('renegotiationError', (e: unknown) =>
         addEvent('error', `renegotiationError: ${stringify(e)}`),
       );
-      session.on('bye', () => addEvent('call', 'BYE'));
+      session.on('bye', () => addEvent('call', 'BYE received'));
       session.on('failed', (_msg: unknown, cause: unknown) =>
         addEvent('error', `failed: ${stringify(cause)}`),
       );
@@ -233,27 +229,6 @@ const SipJsLegacyView = () => {
       transportOptions: { wsServers: [options.wsServer], traceSip: true },
       sessionDescriptionHandlerFactoryOptions: {
         constraints: MEDIA.constraints,
-        modifiers: [
-          (description: RTCSessionDescriptionInit) => {
-            if (
-              !simulatePlainAnswerRef.current ||
-              description.type !== 'answer' ||
-              !description.sdp
-            ) {
-              return Promise.resolve(description);
-            }
-            simulatePlainAnswerRef.current = false;
-            const sdp = toPlainRtpAvp(description.sdp);
-            const mLine = sdp
-              .split(/\r?\n/)
-              .find((l) => l.startsWith('m=audio'));
-            addEvent(
-              'warn',
-              `simulation: 200 OK answer rewritten before setRemoteDescription (${mLine})`,
-            );
-            return Promise.resolve({ ...description, sdp });
-          },
-        ],
         peerConnectionOptions: {
           rtcConfiguration: { iceServers: ICE_SERVERS },
         },
@@ -314,19 +289,6 @@ const SipJsLegacyView = () => {
     } catch (e) {
       addEvent('error', stringify(e));
       toast.error(stringify(e));
-    }
-  };
-
-  const holdWithPlainAnswer = () => {
-    const s = sessionRef.current;
-    if (!s) return;
-    simulatePlainAnswerRef.current = true;
-    try {
-      s.hold();
-      setCallState('held');
-    } catch (e) {
-      simulatePlainAnswerRef.current = false;
-      addEvent('error', stringify(e));
     }
   };
 
@@ -466,15 +428,6 @@ const SipJsLegacyView = () => {
               })}
             >
               Hold (re-INVITE sendonly)
-            </Button>
-            <Button
-              data-testid="sipjs-legacy-hold-simulate"
-              variant="outline"
-              className="col-span-2"
-              disabled={callState !== 'connected'}
-              onClick={holdWithPlainAnswer}
-            >
-              Hold, simulate plain RTP/AVP answer
             </Button>
             <Button
               variant="outline"

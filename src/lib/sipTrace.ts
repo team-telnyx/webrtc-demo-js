@@ -172,22 +172,3 @@ export const extractTracedMessage = (
   }
   return null;
 };
-
-const WEBRTC_ONLY_ATTRIBUTES =
-  /^a=(fingerprint|setup|ice-ufrag|ice-pwd|ice-options|candidate|end-of-candidates|group:BUNDLE|msid-semantic|mid|extmap|rtcp-fb|ssrc|msid)\b/;
-
-// Rewrites a WebRTC description into the shape of a plain SIP answer:
-// RTP/AVP profile, no DTLS, no ICE, no BUNDLE. Used to simulate the answer a
-// browser cannot apply.
-export const toPlainRtpAvp = (sdp: string): string => {
-  const eol = sdp.includes('\r\n') ? '\r\n' : '\n';
-  return sdp
-    .split(/\r?\n/)
-    .filter((line) => !WEBRTC_ONLY_ATTRIBUTES.test(line))
-    .map((line) =>
-      line.startsWith('m=')
-        ? line.replace(/ \S*RTP\/S?AVPF? /, ' RTP/AVP ')
-        : line,
-    )
-    .join(eol);
-};
