@@ -13,7 +13,7 @@ const ClientModeTabs = () => {
       data-testid="client-mode-tabs"
     >
       <TabsList
-        className="grid h-auto grid-cols-2 sm:grid-cols-4 w-full"
+        className="grid h-auto grid-cols-2 sm:grid-cols-5 w-full"
         data-testid="client-mode-tabs-list"
       >
         <TabsTrigger value="sdk" data-testid="client-mode-tab-sdk">
@@ -21,6 +21,9 @@ const ClientModeTabs = () => {
         </TabsTrigger>
         <TabsTrigger value="sipjs" data-testid="client-mode-tab-sipjs">
           SIP.js Simple User
+        </TabsTrigger>
+        <TabsTrigger value="sipjs015" data-testid="client-mode-tab-sipjs015">
+          SIP.js 0.15 re-INVITE
         </TabsTrigger>
         <TabsTrigger value="aiagent" data-testid="client-mode-tab-aiagent">
           AI Agent

@@ -62,6 +62,18 @@ For more information on how to generate SIP credentials, check the [Telnyx WebRT
 - Region pinning with every region the installed SDK documents (`asia`, `in`, `me` since 2.28.x; `south-asia` listed as deprecated) and region-aware default ICE servers; `staging` selects the staging signaling edge (`staging.rtc.telnyx.com`, allowlisted accounts only) with the flat TURN names
 - Keep Connection Warm: drives `TelnyxRTC.keepConnectionWarm()` while the demo is not connected, so the first connect skips DNS, TCP and TLS
 
+## SIP.js 0.15 re-INVITE tab
+
+The **SIP.js 0.15 re-INVITE** tab runs plain [SIP.js 0.15.10](https://www.npmjs.com/package/sip.js/v/0.15.10) (legacy `UA`/`Session` API, installed as `sip.js-legacy`) against `wss://sip.telnyx.com:7443` with a SIP credential, without the Telnyx SDK. Use it to check how a browser on that stack handles re-INVITEs:
+
+- **Hold / Unhold / Plain re-INVITE** send re-INVITEs from the browser (`session.hold()` offers `a=sendonly`).
+- Re-INVITEs sent by Telnyx (for example when Call Control moves the call between conferences) are answered automatically.
+- The SIP trace labels every re-INVITE with its 200 OK and ACK, and summarises each SDP: profile, direction, DTLS, ICE and BUNDLE. Rows turn red when an SDP is one the browser cannot apply or a message carries a `Reason` header.
+- If SIP.js 0.15 cannot apply the SDP in a 200 OK to its own re-INVITE, it ACKs and immediately sends `BYE` with `Reason: SIP;cause=488;text="Not Acceptable Here"`. If it cannot apply an offer in a re-INVITE from Telnyx, it answers `488`.
+- **Download JSON** exports the trace and events.
+
+In development mode the domain defaults to `sipdev.telnyx.com`. Set the domain to `sip.telnyx.com` and the WebSocket server to `wss://sip.telnyx.com:7443` for production credentials.
+
 ## Documentation
 
 For more detailed information, check out these resources:

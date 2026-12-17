@@ -20,6 +20,7 @@ import SipJsCallNotificationHandler from './components/SipJsCallNotificationHand
 import { SipJsCall } from './components/SipJsCall';
 import AiAgentView from './components/AiAgentView';
 import MediaRecoveryDialog from './components/MediaRecoveryDialog';
+import SipJsLegacyView from './components/SipJsLegacyView';
 import PreCallDiagnosticsPage from './components/PreCallDiagnosticsPage';
 import StreamingAudioPanel from './components/StreamingAudioPanel';
 import StreamingAudioHandler from './components/StreamingAudioHandler';
@@ -67,6 +68,7 @@ const App = () => {
           >
             <ClientModeTabs />
             {mode === 'sipjs' && <SipJsDemoView />}
+            {mode === 'sipjs015' && <SipJsLegacyView />}
             {mode === 'aiagent' && <AiAgentView />}
             {mode === 'sdk' && <SdkDemoView />}
             {mode === 'precall' && <PreCallDiagnosticsPage />}
